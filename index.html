@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COVID-19 Narrative Visualization</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>COVID-19 Pandemic: A Data Story</h1>
+      <p class="subtitle">An interactive narrative visualization exploring the impact of COVID-19 in the United States</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Navigation Controls -->
+      <div class="controls-container">
+        <div class="navigation-left">
+          <div class="scene-indicator">
+            <div class="scene-dots">
+              <span class="dot active" data-scene="0"></span>
+              <span class="dot" data-scene="1"></span>
+              <span class="dot" data-scene="2"></span>
+            </div>
+          </div>
+          <div id="controls">
+            <button id="back" disabled>← Back</button>
+            <button id="next">Next →</button>
+          </div>
+        </div>
+        <div class="scene-title">
+          <span id="scene-title">The Timeline</span>
+        </div>
+      </div>
+
+      <!-- Visualization Container -->
+      <div class="viz-container">
+        <div id="viz"></div>
+      </div>
+
+      <!-- Information Panels -->
+      <div class="info-panels">
+        <div class="info-panel">
+          <h3>About</h3>
+          <p>This narrative visualization tells the story of the COVID-19 pandemic through three perspectives, using data from The New York Times COVID-19 dataset. The visualization follows an interactive slideshow structure, allowing users to navigate through different views of the data.</p>
+          
+          <h3>Data Source</h3>
+          <p>Data provided by <a href="https://github.com/nytimes/covid-19-data" target="_blank">The New York Times</a>. This visualization covers the period from 2020-2021, showing both cumulative cases and daily new cases throughout the pandemic.</p>
+        </div>
+        
+        <div class="info-panel">
+          <h3>How to Navigate</h3>
+          <ul>
+            <li>Use the <strong>Back</strong> and <strong>Next</strong> buttons to move between scenes</li>
+            <li>Click the dots above the buttons to jump directly to any scene</li>
+            <li>In the final scene, <strong>hover</strong> over data points for details</li>
+          </ul>
+          
+          <h3>What You'll See</h3>
+          <ul>
+            <li><strong>Scene 1:</strong> Overall timeline showing cumulative cases on a log scale</li>
+            <li><strong>Scene 2:</strong> Daily new cases revealing the pandemic's pattern</li>
+            <li><strong>Scene 3:</strong> Interactive exploration with detailed data points</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-annotation@2.5.1/build/d3-annotation.min.js"></script>
+  <script src="https://unpkg.com/topojson-client@3"></script>
+  <script src="main.js"></script>
+</body>
+</html>
